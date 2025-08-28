@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Multilingual Title -->
+    <title>Sharma Insurance Services | शर्मा बीमा सेवा (Nepali) | ଶର୍ମା ବୀମା ସେବା (Odia)</title>
+    
+   <!-- SVG Shield Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23007bff' d='M16 3l11 4v7c0 7.5-5.2 14.1-11 15-5.8-.9-11-7.5-11-15V7l11-4z'/%3E%3Cpath fill='%23fff' d='M16 6.5l8 2.9v6.1c0 6.3-4.3 11.8-8 12.6-3.7-.8-8-6.3-8-12.6V9.4l8-2.9z'/%3E%3C/svg%3E">
+    <!-- PNG fallback for browsers that don't support SVG favicons -->
+    <link rel="icon" type="image/png" href="shield-favicon.png">
+
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Styles for the Profile Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 700px;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            position: relative;
+
+            max-height: 90vh; /* Set a max height relative to viewport height */
+            overflow-y: auto; /* Enable vertical scrolling if content overflows */
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        }
+
+        .modal-overlay.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close-button {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280; /* Gray-500 */
+        }
+        .modal-close-button:hover {
+            color: #1f2937; /* Gray-900 */
+        }
+
+        .policy-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed #e5e7eb; /* Gray-200 */
+        }
+        .policy-item:last-child {
+            border-bottom: none;
+        }
+        .policy-label {
+            font-weight: 500;
+            color: #374151; /* Gray-700 */
+        }
+        .policy-value {
+            color: #4b5563; /* Gray-600 */
+        }
+
+        /* Prevent body scroll when modal is open */
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        /* Style for clickable service cards */
+        .service-card-link {
+            display: block; /* Make the entire link block-level */
+            text-decoration: none; /* Remove underline from link */
+            color: inherit; /* Inherit text color */
+        }
+        .service-card-link .bg-gray-50 { /* Apply hover effects to the card div */
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .service-card-link:hover .bg-gray-50 {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Redirect to login page if not logged in
+        if (localStorage.getItem('loggedIn') !== 'true') {
+            window.location.replace('login.html');
+        }
+    </script>
+    <!-- Header Section -->
+    <header class="bg-blue-800 text-white p-4 shadow-md"> <!-- Removed 'sticky top-0' to make it scrollable -->
+        <div class="container mx-auto flex justify-between items-center px-4">
+            <!-- Logo -->
+            <a href="#" class="font-bold rounded-lg p-2 hover:bg-blue-700 transition duration-300 flex flex-col items-start">
+                <span class="flex items-baseline text-2xl">
+                    Sharma <span class="text-yellow-400 ml-1">Insurance</span>
+                    <span class="text-white ml-1">Services</span>
+                </span>
+                <span class="text-yellow-400 text-xl mt-1">शर्मा बीमा सेवा</span>
+                <span class="text-white-400 text-xl mt-1">ଶର୍ମା ବୀମା ସେବା</span>
+                <span class="text-yellow-400 text-xl mt-1">শর্মা বিমা পরিষেবা</span>
+                
+            </a>
+
+            <!-- Navigation Links (Desktop) -->
+            <nav class="hidden md:flex space-x-6 nav-links items-center">
+            <a href="#home" class="hover:text-yellow-400 transition duration-300 font-medium">Home</a>
+            <a href="#services" class="hover:text-yellow-400 transition duration-300 font-medium">Services</a>
+            <a href="#about" class="hover:text-yellow-400 transition duration-300 font-medium">About Us</a>
+            <a href="#testimonials" class="hover:text-yellow-400 transition duration-300 font-medium">Testimonials</a>
+            <a href="#contact" class="hover:text-yellow-400 transition duration-300 font-medium">Contact</a>
+            <!-- Founder Button with Icon (left of Logout/Profile) -->
+            <a href="#founder" class="flex items-center bg-blue-500 text-white font-bold py-2 px-4 rounded-full text-base hover:bg-blue-700 transition duration-300 transform hover:scale-105 shadow-md ml-4">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10 2C6.686 2 4 4.686 4 8c0 2.21 1.343 4.09 3.25 4.75A6.978 6.978 0 003 17a1 1 0 001 1h12a1 1 0 001-1c0-2.07-1.07-3.91-2.75-4.25C14.657 12.09 16 10.21 16 8c0-3.314-2.686-6-6-6zm0 2a4 4 0 110 8 4 4 0 010-8z"/>
+        </svg>
+        Founder
+    </a>
+
+
+
+            <!-- Login/Logout button will be dynamically updated by JavaScript -->
+            <a id="auth-button-desktop" href="login.html" class="bg-yellow-400 text-blue-900 font-bold py-2 px-4 rounded-full text-base hover:bg-yellow-300 transition duration-300 transform hover:scale-105 shadow-md">Login</a>
+            <!-- Profile button (hidden by default, shown when logged in) -->
+            <button id="profile-button-desktop" class="hidden bg-blue-600 text-white font-bold py-2 px-4 rounded-full text-base hover:bg-blue-500 transition duration-300 transform hover:scale-105 shadow-md ml-4">My Profile</button>
+    </nav>
+            </nav>
+
+            <!-- Hamburger Menu for Mobile -->
+            <button id="menu-button" class="md:hidden text-white focus:outline-none hamburger-menu">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Menu (Hidden by default) -->
+            <nav id="mobile-menu" class="nav-links md:hidden bg-blue-800 text-white text-center shadow-lg rounded-b-lg absolute w-full z-40">
+                <a href="#home" class="block py-3 hover:bg-blue-700 transition duration-300">Home</a>
+                <a href="#services" class="block py-3 hover:bg-blue-700 transition duration-300">Services</a>
+                <a href="#about" class="block py-3 hover:bg-blue-700 transition duration-300">About Us</a>
+                <a href="#testimonials" class="block py-3 hover:bg-blue-700 transition duration-300">Testimonials</a>
+                <a href="#contact" class="block py-3 hover:bg-blue-700 transition duration-300">Contact</a>
+                <!-- Login/Logout button for mobile will be dynamically updated by JavaScript -->
+                <a id="auth-button-mobile" href="login.html" class="block py-3 bg-yellow-400 text-blue-900 font-bold hover:bg-yellow-300 transition duration-300">Login</a>
+            <!-- Profile button (hidden by default, shown when logged in) -->
+            <button id="profile-button-mobile" class="hidden w-full py-3 bg-blue-600 text-white font-bold hover:bg-blue-500 transition duration-300">My Profile</button>
+            <!-- Founder Button (added for mobile) -->
+            <a href="#founder" class="block py-3 bg-blue-500 text-white font-bold hover:bg-blue-700 transition duration-300">Founder</a>
+            </nav>
+    
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-gradient-to-r from-blue-700 to-blue-900 text-white py-20 md:py-32 overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center opacity-30 hero-bg-image"></div>
+        <div class="container mx-auto text-center relative z-10 px-4">
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6 animate-fade-in-down">
+                Secure Your Future with <span class="text-yellow-400">Sharma Insurance Services</span>
+            </h1>
+            <p class="text-lg md:text-xl mb-10 max-w-3xl mx-auto opacity-90 animate-fade-in-up">
+                Providing comprehensive and reliable insurance solutions tailored to your needs.
+            </p>
+            <a href="#contact" class="bg-yellow-400 text-blue-900 font-bold py-3 px-8 rounded-full text-lg hover:bg-yellow-300 transition duration-300 transform hover:scale-105 shadow-lg">
+                Get a Free Quote
+            </a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-blue-800 mb-12">Our Services</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1: Life Insurance -->
+                <a href="policy-action.html?type=Life%20Insurance" class="service-card-link">
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-lg">
+                        <img src="https://placehold.co/400x250/007bff/ffffff?text=Life+Insurance" alt="Life Insurance" class="w-full h-48 object-cover rounded-lg mb-4" onerror="this.onerror=null;this.src='https://placehold.co/400x250/cccccc/000000?text=Image+Not+Found';">
+                        <h3 class="text-2xl font-semibold text-blue-700 mb-3">Life Insurance</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Protect your loved ones' financial future with our flexible and affordable life insurance plans.
+                            We offer various options to ensure peace of mind for you and your family.
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Service Card 2: Health Insurance -->
+                <a href="policy-action.html?type=Health%20Insurance" class="service-card-link">
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-lg">
+                        <img src="https://placehold.co/400x250/28a745/ffffff?text=Health+Insurance" alt="Health Insurance" class="w-full h-48 object-cover rounded-lg mb-4" onerror="this.onerror=null;this.src='https://placehold.co/400x250/cccccc/000000?text=Image+Not+Found';">
+                        <h3 class="text-2xl font-semibold text-blue-700 mb-3">Health Insurance</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Comprehensive health coverage for individuals and families, ensuring access to quality healthcare.
+                            From routine check-ups to critical illness, we've got you covered.
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Service Card 3: Auto Insurance -->
+                <a href="policy-action.html?type=Auto%20Insurance" class="service-card-link">
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-lg">
+                        <img src="https://placehold.co/400x250/ffc107/000000?text=Auto+Insurance" alt="Auto Insurance" class="w-full h-48 object-cover rounded-lg mb-4" onerror="this.onerror=null;this.src='https://placehold.co/400x250/cccccc/000000?text=Image+Not+Found';">
+                        <h3 class="text-2xl font-semibold text-blue-700 mb-3">Auto Insurance</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Drive with confidence knowing your vehicle is protected against accidents, theft, and damages.
+                            Customizable plans for all types of vehicles.
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Service Card 4: Home Insurance -->
+                <a href="policy-action.html?type=Home%20Insurance" class="service-card-link">
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-lg">
+                        <img src="https://placehold.co/400x250/dc3545/ffffff?text=Home+Insurance" alt="Home Insurance" class="w-full h-48 object-cover rounded-lg mb-4" onerror="this.onerror=null;this.src='https://placehold.co/400x250/cccccc/000000?text=Image+Not+Found';">
+                        <h3 class="text-2xl font-semibold text-blue-700 mb-3">Home Insurance</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Protect your most valuable asset with our robust home insurance policies.
+                            Covering property damage, natural disasters, and more.
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Service Card 5: Business Insurance -->
+                <a href="policy-action.html?type=Business%20Insurance" class="service-card-link">
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-lg">
+                        <img src="https://placehold.co/400x250/6f42c1/ffffff?text=Business+Insurance" alt="Business Insurance" class="w-full h-48 object-cover rounded-lg mb-4" onerror="this.onerror=null;this.src='https://placehold.co/400x250/cccccc/000000?text=Image+Not+Found';">
+                        <h3 class="text-2xl font-semibold text-blue-700 mb-3">Business Insurance</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Tailored insurance solutions to safeguard your business from various risks and liabilities.
+                            Ensure continuity and growth for your enterprise.
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Service Card 6: Travel Insurance -->
+                <a href="policy-action.html?type=Travel%20Insurance" class="service-card-link">
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-lg">
+                        <img src="https://placehold.co/400x250/17a2b8/ffffff?text=Travel+Insurance" alt="Travel Insurance" class="w-full h-48 object-cover rounded-lg mb-4" onerror="this.onerror=null;this.src='https://placehold.co/400x250/cccccc/000000?text=Image+Not+Found';">
+                        <h3 class="text-2xl font-semibold text-blue-700 mb-3">Travel Insurance</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Travel worry-free with our comprehensive travel insurance, covering medical emergencies, trip cancellations, and lost luggage.
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="founder" class="py-16 md:py-24 bg-blue-100">
+            <div class="container mx-auto flex flex-col md:flex-row items-center     gap-12 px-4">
+            <div class="md:w-1/3 flex justify-center">
+            <img src="Tej Prasad Sharma.png" alt="Founder Shri Tej Prasad Sharma" class="rounded-full shadow-lg w-48 h-48 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/250x250/cccccc/000000?text=Image+Not+Found';">
+        </div>
+        <div class="md:w-2/3">
+            <h2 class="text-3xl font-bold text-blue-800 mb-4">Meet Our Founder</h2>
+            <h3 class="text-2xl font-semibold text-blue-700 mb-2">Shri Tej Prasad Sharma</h3>
+            <p class="text-gray-700 text-lg leading-relaxed mb-2">
+                Shri Tej Prasad Sharma is the visionary founder of Sharma Insurance Services. With over fifteen years of experience in the insurance industry, he has built a reputation for integrity, transparency, and customer-centric service.
+            </p>
+            <p class="text-gray-700 text-lg leading-relaxed mb-2">
+                Mr. Sharma personally guides clients through the complexities of insurance, ensuring they make informed decisions for a secure future. His dedication and expertise have helped countless families and businesses find the right coverage for their needs.
+                </p>
+                <p class="text-gray-700 text-lg leading-relaxed mb-2">
+
+                Renowned for his business acumen and compassionate leadership, Shri Sharma has led the organization through key milestones, including strategic partnerships, community outreach programs, and industry recognition for ethical practices. Over the years, he has been honored with numerous prestigious awards for his outstanding performance, dedication, and contribution to the insurance sector. His forward-thinking approach continues to inspire the company’s vision of providing accessible, high-quality insurance for all.
+            </p>
+            <p class="text-gray-700 text-lg leading-relaxed">
+                Connect with Mr. Sharma for personalized insurance advice and solutions you can trust.
+            </p>
+            <blockquote class="mt-6 italic text-gray-600 border-l-4 border-blue-500 pl-4">
+                “Our clients are not just policyholders — they are family. Their safety, security, and peace of mind are the foundation of our business.”
+                <span class="block mt-2 font-semibold text-gray-800">— Shri Tej Prasad Sharma</span>
+            </blockquote>
+
+        </div>
+     </div>
+</section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-16 md:py-24 bg-blue-50">
+        <div class="container mx-auto flex flex-col md:flex-row items-center gap-12 px-4">
+            <div class="md:w-1/2">
+                <img src="https://placehold.co/600x400/0056b3/ffffff?text=About+Us+Image" alt="About Us" class="rounded-xl shadow-lg w-full h-auto object-cover" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/000000?text=Image+Not+Found';">
+            </div>
+            <div class="md:w-1/2 text-center md:text-left">
+                <h2 class="text-4xl font-bold text-blue-800 mb-6">About Sharma Insurance Services</h2>
+                <p class="text-gray-700 text-lg leading-relaxed mb-4">
+                    Sharma Insurance Services has been a trusted name in the insurance industry for over fifteen years.
+                    Founded by Shri Tej Prasad Sharma on the principles of integrity, transparency, and customer-centricity, we are committed
+                    to providing personalized insurance solutions that truly meet your needs.
+                </p>
+                <p class="text-gray-700 text-lg leading-relaxed">
+                    With years of experience and dedication, Mr. Sharma personally understands your unique insurance needs and guides you through the complexities of policies. His commitment ensures that you make informed decisions for a secure and worry-free future.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 md:py-24 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-blue-800 mb-12">What Our Clients Say</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial Card 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
+                    <p class="text-gray-700 italic mb-4">
+                        "Mr Sharma's Insurance Services provided me with excellent guidance in choosing the right life insurance plan.
+                        He is knowledgeable and incredibly helpful. Highly recommended!"
+                    </p>
+                    <p class="font-semibold text-blue-700">-Rajiv Behera </p>
+                    <p class="text-gray-500 text-sm">Barbil</p>
+                </div>
+
+                <!-- Testimonial Card 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
+                    <p class="text-gray-700 italic mb-4">
+                        "I've been with Mr Sharma's Insurance Services for my health and auto insurance for years.
+                        The service is consistently outstanding, and claims processing is always smooth."
+                    </p>
+                    <p class="font-semibold text-blue-700">-Sanjay Singh</p>
+                    <p class="text-gray-500 text-sm">Joda</p>
+                </div>
+
+                <!-- Testimonial Card 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200">
+                    <p class="text-gray-700 italic mb-4">
+                        "Finding the right business insurance was daunting, but Mr Sharma's Insurance Services made it easy.
+                        He understood my specific needs and found a perfect fit. Fantastic service!"
+                    </p>
+                    <p class="font-semibold text-blue-700">- Anand Gupta</p>
+                    <p class="text-gray-500 text-sm">Keonjhar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24 bg-blue-800 text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12">Contact Us</h2>
+            <div class="flex flex-col md:flex-row gap-12 items-start">
+                <!-- Contact Form -->
+                <div class="md:w-1/2 bg-white p-8 rounded-xl shadow-lg text-gray-800">
+                    <h3 class="text-2xl font-semibold text-blue-800 mb-6">Get a Free Quote or Ask a Question</h3>
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-lg font-medium text-gray-700 mb-2">Name</label>
+                            <input type="text" id="name" name="name" required
+                                class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                placeholder="Robert Xavier">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-lg font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                placeholder="abc@xyz.com">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-lg font-medium text-gray-700 mb-2">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" maxlength="10"
+                                class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                placeholder="Enter 10-digit number">
+                        </div>
+                        <div>
+                            <label for="service" class="block text-lg font-medium text-gray-700 mb-2">Interested Service</label>
+                            <select id="service" name="service"
+                                class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">Select a Service</option>
+                                <option value="Life Insurance">Life Insurance</option>
+                                <option value="Health Insurance">Health Insurance</option>
+                                <option value="Auto Insurance">Auto Insurance</option>
+                                <option value="Home Insurance">Home Insurance</option>
+                                <option value="Business Insurance">Business Insurance</option>
+                                <option value="Travel Insurance">Travel Insurance</option>
+                                <option value="General Inquiry">General Inquiry</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-lg font-medium text-gray-700 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required
+                                class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                placeholder="Enter any query or message"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-blue-700 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-blue-600 transition duration-300 transform hover:scale-105 shadow-md">
+                            Send Message
+                        </button>
+                    </form>
+                    <div id="form-message" class="mt-4 text-center text-green-500 font-semibold hidden"></div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="md:w-1/2 p-8 rounded-xl shadow-lg bg-blue-700">
+                    <h3 class="text-2xl font-semibold mb-6">Our Office</h3>
+                    <p class="text-lg mb-4">
+                        <strong class="text-yellow-400">Address:</strong> Near Hotel Smita, By Pass Road, Barbil, Odisha 758035
+                    </p>
+                    <p class="text-lg mb-4">
+                        <strong class="text-yellow-400">Phone:</strong> +91 7008166598
+                    </p>
+                    <p class="text-lg mb-4">
+                        <strong class="text-yellow-400">Email:</strong> tpsharmabarbil@gmail.com
+                    </p>
+                    <p class="text-lg mb-4">
+                        <strong class="text-yellow-400">Working Hours:</strong> Mon - Sun: 9:00 AM - 9:00 PM
+                    </p>
+                    <!-- Follow Us Section -->
+                        <div class="footer-follow-section">
+                            <h3 class="follow-heading">Follow Us</h3>
+                                <div class="social-icons">
+                                    <!-- Facebook Link -->
+                                    <a href="https://www.facebook.com/tejprasad.sharma.313" target="_blank" class="icon" aria-label="Facebook">
+                                    <div class="tooltip">Facebook</div>
+                                        <svg viewBox="0 0 24 24" fill="currentColor">
+                                            <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33V22H12c5.523 0 10-4.477 10-10z" clip-rule="evenodd"/>
+                                        </svg>
+                                        </a>
+
+                                    <!-- X (Twitter) Link - remains '#' as no specific URL was provided -->
+                                    <a href="#" class="icon" aria-label="X">
+                                        <div class="tooltip">X</div>
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                    <path d="M5 3l14 18h-4l-3-4-3 4H5l14-18z"/>
+                                            </svg>
+                                        </a>
+
+                                    <!-- Instagram Link -->
+                                    <a href="https://www.instagram.com/hritesh_sanatani/" target="_blank" class="icon" aria-label="Instagram">
+                                    <div class="tooltip">Instagram</div>
+                                        <svg viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 2.1.4 2.6.9.6.5.9 1.3 1 2.6.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.4 2.1-.9 2.6-.5.6-1.3.9-2.6 1-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-2.1-.4-2.6-.9-.6-.5-.9-1.3-1-2.6C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.4-2.1.9-2.6.5-.6 1.3-.9 2.6-1C8.4 2.2 8.8 2.2 12 2.2m0-2.2C8.7 0 8.3 0 7.1.1 5.9.2 4.7.5 3.8 1.3c-.9.8-1.2 2-1.3 3.2C2.2 5.7 2.2 6.1 2.2 12s0 6.3.1 7.4c.1 1.2.4 2.4 1.3 3.2.8.9 2 1.2 3.2 1.3C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c1.2-.1 2.4-.4 3.2-1.3.9-.8 1.2-2 1.3-3.2.1-1.2.1-1.6.1-7.4s0-6.3-.1-7.4c-.1-1.2-.4-2.4-1.3-3.2-.8-.9-2-1.2-3.2-1.3C15.7 0 15.3 0 12 0z"/>
+                                                    <circle cx="12" cy="12" r="3.2"/>
+                                                </svg>
+                                            </a>
+
+                                    <!-- YouTube Link -->
+                                    <a href="https://www.youtube.com/@hriteshsharma7473" target="_blank" class="icon" aria-label="YouTube">
+                                        <div class="tooltip">YouTube</div>
+                                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                                    <path d="M10 15l5.19-3L10 9v6zm12-3c0-2.5-.2-4.1-.4-5.1-.2-1.1-.9-2-1.8-2.3C18.8 4 12 4 12 4s-6.8 0-7.8.6c-.9.3-1.6 1.2-1.8 2.3-.2 1-.4 2.6-.4 5.1s.2 4.1.4 5.1c.2 1.1.9 2 1.8 2.3.9.6 7.8.6 7.8.6s6.8 0 7.8-.6c.9-.3 1.6-1.2 1.8-2.3.2-1 .4-2.6.4-5.1z"/>
+                                            </svg>
+                                            </a>
+                                </div>
+                        </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto text-center px-4">
+            <p>&copy; 2025 Sharma Insurance Services. All rights reserved.</p>
+            <div class="flex justify-center space-x-4 mt-4">
+                <a href="privacy-policy.html" class="hover:text-yellow-400 transition duration-300">Privacy Policy</a>
+                <a href="terms-of-service.html" class="hover:text-yellow-400 transition duration-300">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Profile Modal Structure -->
+    <div id="profile-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close-button" id="close-profile-modal">&times;</button>
+            <h2 class="text-3xl font-bold text-blue-800 mb-6 text-center">Your Profile</h2>
+
+            <div class="mb-8">
+                <h3 class="text-2xl font-semibold text-gray-700 mb-4">Personal Information</h3>
+                <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                    <div class="policy-item">
+                        <span class="policy-label">Username:</span>
+                        <span id="profile-username" class="policy-value font-semibold"></span>
+                    </div>
+                    <div class="policy-item">
+                        <span class="policy-label">Email:</span>
+                        <span id="profile-email" class="policy-value"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <h3 class="text-2xl font-semibold text-gray-700 mb-4">Your Policies</h3>
+                <div id="policies-done-list" class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                    <!-- Policies will be loaded here -->
+                    <p class="text-gray-500 text-center" id="no-policies-done">No policies found.</p>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-2xl font-semibold text-gray-700 mb-4">Upcoming Policies</h3>
+                <div id="upcoming-policies-list" class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                    <!-- Upcoming policies will be loaded here -->
+                    <p class="text-gray-500 text-center" id="no-upcoming-policies">No upcoming policies.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to custom JavaScript file -->
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const authButtonDesktop = document.getElementById('auth-button-desktop');
+            const authButtonMobile = document.getElementById('auth-button-mobile');
+            const profileButtonDesktop = document.getElementById('profile-button-desktop');
+            const profileButtonMobile = document.getElementById('profile-button-mobile');
+            const profileModal = document.getElementById('profile-modal');
+            const closeProfileModalButton = document.getElementById('close-profile-modal');
+            const profileUsername = document.getElementById('profile-username');
+            const profileEmail = document.getElementById('profile-email');
+            const policiesDoneList = document.getElementById('policies-done-list');
+            const upcomingPoliciesList = document.getElementById('upcoming-policies-list');
+            const noPoliciesDone = document.getElementById('no-policies-done');
+            const noUpcomingPolicies = document.getElementById('no-upcoming-policies');
+            
+            // --- Attach listeners to all service cards for login check ---
+            document.querySelectorAll('.service-card-link').forEach(link => {
+                link.addEventListener('click', function(event) {
+                    const isLoggedIn = localStorage.getItem('loggedIn') === 'true';
+                    if (!isLoggedIn) {
+                        event.preventDefault(); // Prevent the default link action
+                        alert('You must be logged in to access this feature.');
+                        window.location.href = 'login.html';
+                    }
+                });
+            });
+
+            // --- Updated Contact Form Logic ---
+            const contactForm = document.getElementById('contact-form');
+            const formMessage = document.getElementById('form-message');
+
+            if (contactForm && formMessage) {
+                contactForm.addEventListener('submit', function(event) {
+                    const isLoggedIn = localStorage.getItem('loggedIn') === 'true';
+                    if (!isLoggedIn) {
+                        event.preventDefault(); // Prevent submission if not logged in
+                        alert('You must be logged in to submit a contact form.');
+                        window.location.href = 'login.html';
+                        return; // Stop further execution
+                    }
+
+                    // --- Original form submission logic now runs here if logged in ---
+                    event.preventDefault();
+
+                    // Retrieve form data
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const phone = document.getElementById('phone').value;
+                    const service = document.getElementById('service').value;
+                    const message = document.getElementById('message').value;
+                    
+                    // Display a loading message
+                    formMessage.textContent = 'Submitting form...';
+                    formMessage.classList.remove('hidden', 'text-green-500', 'text-red-500');
+                    formMessage.classList.add('text-gray-500');
+
+                    // Make a POST request to your new backend endpoint
+                    fetch('/api/contact-email', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            name,
+                            email,
+                            phone,
+                            service,
+                            message
+                        })
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                             // This will handle 500 errors and provide a better message
+                             return response.json().then(errorData => {
+                                 throw new Error(errorData.message || 'Server error occurred.');
+                             });
+                         }
+                         return response.json();
+                     })
+                    .then(data => {
+                        if (data.success) {
+                            formMessage.textContent = 'Thank you! Our team has been notified and will get back to you soon.';
+                            formMessage.classList.remove('text-gray-500');
+                            formMessage.classList.add('text-green-500');
+                            contactForm.reset();
+                        } else {
+                            throw new Error(data.message || 'Submission failed.');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error submitting form or sending SMS:', error);
+                        formMessage.textContent = 'There was an error submitting your form. Please try again.';
+                        formMessage.classList.remove('text-gray-500');
+                        formMessage.classList.add('text-red-500');
+                    });
+                });
+            }
+
+
+            // Function to update the button based on login status
+            function updateAuthButton() {
+                const isLoggedIn = localStorage.getItem('loggedIn') === 'true';
+
+                if (isLoggedIn) {
+                    // Change to Logout
+                    authButtonDesktop.textContent = 'Logout';
+                    authButtonDesktop.href = '#'; // Prevent navigation, will handle via JS
+                    authButtonDesktop.classList.remove('bg-yellow-400', 'text-blue-900', 'hover:bg-yellow-300');
+                    authButtonDesktop.classList.add('bg-red-600', 'hover:bg-red-700', 'text-white');
+
+                    authButtonMobile.textContent = 'Logout';
+                    authButtonMobile.href = '#'; // Prevent navigation
+                    authButtonMobile.classList.remove('bg-yellow-400', 'text-blue-900', 'hover:bg-yellow-300');
+                    authButtonMobile.classList.add('bg-red-600', 'hover:bg-red-700', 'text-white');
+
+                    // Show profile buttons
+                    profileButtonDesktop.classList.remove('hidden');
+                    profileButtonMobile.classList.remove('hidden');
+
+                    // Add click listener for logout (only once)
+                    // Check if listener already exists to prevent multiple bindings
+                    if (!authButtonDesktop.dataset.listenerAdded) {
+                        authButtonDesktop.addEventListener('click', handleLogout);
+                        authButtonDesktop.dataset.listenerAdded = 'true';
+                    }
+                    if (!authButtonMobile.dataset.listenerAdded) {
+                        authButtonMobile.addEventListener('click', handleLogout);
+                        authButtonMobile.dataset.listenerAdded = 'true';
+                    }
+
+                    // Add click listener for profile (only once)
+                    if (!profileButtonDesktop.dataset.profileListenerAdded) { // Unique dataset key
+                        profileButtonDesktop.addEventListener('click', showProfileModal);
+                        profileButtonDesktop.dataset.profileListenerAdded = 'true';
+                    }
+                    if (!profileButtonMobile.dataset.profileListenerAdded) { // Unique dataset key
+                        profileButtonMobile.addEventListener('click', showProfileModal);
+                        profileButtonMobile.dataset.profileListenerAdded = 'true';
+                    }
+
+                } else {
+                    // Ensure it's Login
+                    authButtonDesktop.textContent = 'Login';
+                    authButtonDesktop.href = 'login.html';
+                    authButtonDesktop.classList.remove('bg-red-600', 'hover:bg-red-700', 'text-white');
+                    authButtonDesktop.classList.add('bg-yellow-400', 'text-blue-900', 'hover:bg-yellow-300');
+
+                    authButtonMobile.textContent = 'Login';
+                    authButtonMobile.href = 'login.html';
+                    authButtonMobile.classList.remove('bg-red-600', 'hover:bg-red-700', 'text-white');
+                    authButtonMobile.classList.add('bg-yellow-400', 'text-blue-900', 'hover:bg-yellow-300');
+
+                    // Hide profile buttons
+                    profileButtonDesktop.classList.add('hidden');
+                    profileButtonMobile.classList.add('hidden');
+
+                    // Remove click listeners for logout/profile if they exist (to prevent issues if user logs out and logs back in)
+                    if (authButtonDesktop.dataset.listenerAdded) { // Check for existence before removal
+                        authButtonDesktop.removeEventListener('click', handleLogout);
+                        delete authButtonDesktop.dataset.listenerAdded; // Reset flag
+                    }
+                    if (authButtonMobile.dataset.listenerAdded) { // Check for existence before removal
+                        authButtonMobile.removeEventListener('click', handleLogout);
+                        delete authButtonMobile.dataset.listenerAdded; // Reset flag
+                    }
+                    if (profileButtonDesktop.dataset.profileListenerAdded) { // Use unique key for removal
+                        profileButtonDesktop.removeEventListener('click', showProfileModal);
+                        delete profileButtonDesktop.dataset.profileListenerAdded; // Reset flag
+                    }
+                    if (profileButtonMobile.dataset.profileListenerAdded) { // Use unique key for removal
+                        profileButtonMobile.removeEventListener('click', showProfileModal);
+                        delete profileButtonMobile.dataset.profileListenerAdded; // Reset flag
+                    }
+                }
+            }
+
+            // Handle logout action
+            function handleLogout(event) {
+                event.preventDefault(); // Prevent default link behavior
+                localStorage.removeItem('loggedIn'); // Clear the login flag
+                localStorage.removeItem('loggedInUser'); // Clear the stored username
+                window.location.href = window.location.origin + '/login.html'; // Redirect to login page
+            }
+
+            // Function to show the profile modal and fetch data
+            async function showProfileModal() {
+                const loggedInUser = localStorage.getItem('loggedInUser');
+                if (!loggedInUser) {
+                    // Should not happen if buttons are hidden when not logged in, but as a fallback
+                    alert('You must be logged in to view your profile.');
+                    window.location.href = window.location.origin + '/login.html';
+                    return;
+                }
+
+                // Show loading state or clear previous data
+                profileUsername.textContent = 'Loading...';
+                profileEmail.textContent = 'Loading...';
+                policiesDoneList.innerHTML = '<p class="text-gray-500 text-center">Loading policies...</p>';
+                upcomingPoliciesList.innerHTML = '<p class="text-gray-500 text-center">Loading upcoming policies...</p>';
+                noPoliciesDone.style.display = 'none';
+                noUpcomingPolicies.style.display = 'none';
+
+
+                profileModal.classList.add('show'); // Show the modal
+                document.body.classList.add('modal-open'); // Prevent body scroll
+
+                try {
+                    const response = await fetch(`/api/profile/${loggedInUser}`);
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        profileUsername.textContent = data.profile.username;
+                        profileEmail.textContent = data.profile.email;
+
+                        // Display policies done
+                        if (data.policiesDone && data.policiesDone.length > 0) {
+                            policiesDoneList.innerHTML = ''; // Clear loading message
+                            data.policiesDone.forEach(policy => {
+                                const policyDiv = document.createElement('div');
+                                policyDiv.className = 'policy-item';
+                                policyDiv.innerHTML = `
+                                    <div>
+                                        <span class="policy-label">${policy.type}</span>
+                                        <span class="text-sm text-gray-400 ml-2">(${policy.status})</span>
+                                    </div>
+                                    <span class="policy-value">${policy.amount}</span>
+                                `;
+                                policiesDoneList.appendChild(policyDiv);
+                            });
+                            noPoliciesDone.style.display = 'none'; // Ensure "No policies found" is hidden
+                        } else {
+                            noPoliciesDone.style.display = 'block';
+                            policiesDoneList.innerHTML = ''; // Clear any loading text
+                            policiesDoneList.appendChild(noPoliciesDone);
+                        }
+
+                        // Display upcoming policies
+                        if (data.upcomingPolicies && data.upcomingPolicies.length > 0) {
+                            upcomingPoliciesList.innerHTML = ''; // Clear loading message
+                            data.upcomingPolicies.forEach(policy => {
+                                const policyDiv = document.createElement('div');
+                                policyDiv.className = 'policy-item';
+                                policyDiv.innerHTML = `
+                                    <div>
+                                        <span class="policy-label">${policy.type}</span>
+                                        <span class="text-sm text-gray-400 ml-2">(Next Payment: ${policy.nextPayment})</span>
+                                    </div>
+                                    <span class="policy-value">${policy.amount}</span>
+                                `;
+                                upcomingPoliciesList.appendChild(policyDiv);
+                            });
+                            noUpcomingPolicies.style.display = 'none'; // Ensure "No upcoming policies" is hidden
+                        } else {
+                            noUpcomingPolicies.style.display = 'block';
+                            upcomingPoliciesList.innerHTML = ''; // Clear any loading text
+                            upcomingPoliciesList.appendChild(noUpcomingPolicies);
+                        }
+
+
+                    } else {
+                        profileUsername.textContent = 'Error';
+                        profileEmail.textContent = 'Error';
+                        policiesDoneList.innerHTML = `<p class="text-red-500 text-center">${data.message || 'Failed to load profile.'}</p>`;
+                        upcomingPoliciesList.innerHTML = '';
+                        noPoliciesDone.style.display = 'none'; // Hide if there's an error message
+                        noUpcomingPolicies.style.display = 'none'; // Hide if there's an error message
+                    }
+                } catch (error) {
+                    console.error('Failed to fetch profile data:', error);
+                    profileUsername.textContent = 'Error';
+                    profileEmail.textContent = 'Error';
+                    policiesDoneList.innerHTML = `<p class="text-red-500 text-center">Network error or server issue.</p>`;
+                    upcomingPoliciesList.innerHTML = '';
+                    noPoliciesDone.style.display = 'none'; // Hide if there's an error message
+                    noUpcomingPolicies.style.display = 'none'; // Hide if there's an error message
+                }
+            }
+
+            // Function to hide the profile modal
+            function hideProfileModal() {
+                profileModal.classList.remove('show');
+                document.body.classList.remove('modal-open'); // Allow body scroll again
+            }
+
+            // Event listener for closing modal
+            closeProfileModalButton.addEventListener('click', hideProfileModal);
+            profileModal.addEventListener('click', function(event) {
+                if (event.target === profileModal) { // Close if clicked on overlay, not content
+                    hideProfileModal();
+                }
+            });
+
+
+            // Initial call to set the button state
+            updateAuthButton();
+        });
+    </script>
+</body>
+</html>

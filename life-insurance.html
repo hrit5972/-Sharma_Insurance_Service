@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Insurance - Sharma Insurance Services</title>
+    <!-- Favicon for Life Insurance Page (Document/Policy Icon) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📄%3C/text%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5; /* Light gray background */
+            line-height: 1.6;
+            color: #333;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .header-section {
+            background-color: #1e3a8a; /* Dark blue */
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            border-radius: 0.75rem; /* Rounded corners */
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .content-section {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        .feature-icon {
+            color: #facc15; /* Yellow */
+            font-size: 1.5rem;
+            margin-right: 0.75rem;
+        }
+        .action-button { /* Unified class for buttons */
+            display: inline-block;
+            background-color: #4f46e5; /* Tailwind indigo-600 */
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s ease-in-out;
+            margin-top: 2rem;
+            cursor: pointer; /* Ensure it looks clickable */
+            border: none; /* Remove default button border */
+        }
+        .action-button:hover {
+            background-color: #4338ca; /* Darker indigo on hover */
+        }
+        .radio-group label {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 1.5rem;
+            cursor: pointer;
+            font-size: 1.125rem; /* text-lg */
+            color: #374151; /* gray-700 */
+        }
+        .radio-group input[type="radio"] {
+            margin-right: 0.5rem;
+            width: 1.25rem; /* Larger radio button */
+            height: 1.25rem;
+            accent-color: #4f46e5; /* Highlight color for radio button */
+        }
+        .message-box {
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            display: none;
+            font-weight: 500;
+        }
+        .message-box.success {
+            background-color: #ecfdf5; /* Light green */
+            color: #10b981; /* Green text */
+        }
+        .message-box.error {
+            background-color: #fef2f2; /* Light red */
+            color: #ef4444; /* Red text */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-section">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Life Insurance</h1>
+        <p class="text-lg md:text-xl opacity-90">Secure your family's financial future with peace of mind.</p>
+    </div>
+
+    <div class="container content-section">
+        <h2 class="text-3xl font-semibold text-blue-800 mb-6">Overview</h2>
+        <p class="text-gray-700 mb-8">
+            Life insurance provides a financial safety net for your loved ones in the event of your untimely demise. It ensures that your family can maintain their lifestyle, cover essential expenses, pay off debts, and achieve their financial goals even when you're no longer there to provide for them.
+        </p>
+
+        <h3 class="text-2xl font-semibold text-blue-700 mb-4">Key Benefits</h3>
+        <ul class="list-none p-0 mb-8">
+            <li class="feature-item">
+                <span class="feature-icon">&#10003;</span> <!-- Checkmark icon -->
+                <p class="text-gray-700">Financial Security for Dependents: Provides a lump sum payment to your beneficiaries.</p>
+            </li>
+            <li class="feature-item">
+                <span class="feature-icon">&#10003;</span>
+                <p class="text-gray-700">Debt Repayment: Helps cover mortgages, loans, and other outstanding debts.</p>
+            </li>
+            <li class="feature-item">
+                <span class="feature-icon">&#10003;</span>
+                <p class="text-gray-700">Education Funding: Ensures funds are available for children's higher education.</p>
+            </li>
+            <li class="feature-item">
+                <span class="feature-icon">&#10003;</span>
+                <p class="text-gray-700">Tax Benefits: Potential tax deductions on premiums and tax-free payouts in many regions.</p>
+            </li>
+            <li class="feature-item">
+                <span class="feature-icon">&#10003;</span>
+                <p class="text-gray-700">Peace of Mind: Knowing your family is protected financially.</p>
+            </li>
+        </ul>
+
+        <h3 class="text-2xl font-semibold text-blue-700 mb-4">Types of Life Insurance</h3>
+        <ul class="list-disc list-inside text-gray-700 mb-8 pl-4">
+            <li>Term Life Insurance: Provides coverage for a specific period (term). It's generally more affordable.</li>
+            <li>Whole Life Insurance: Provides lifelong coverage and includes a savings/investment component.</li>
+            <li>Unit-Linked Insurance Plans (ULIPs): Offers both insurance coverage and investment opportunities.</li>
+        </ul>
+
+        <!-- Policy Action Section (Renew or Start Fresh) -->
+        <div class="mt-12 p-6 bg-blue-50 rounded-lg shadow-md">
+            <h3 class="text-2xl font-semibold text-blue-800 mb-6">What would you like to do?</h3>
+            <form id="policy-action-form" class="space-y-4">
+                <div class="radio-group flex flex-wrap gap-y-4">
+                    <label>
+                        <input type="radio" name="policyAction" value="renew" checked>
+                        Renew Existing Policy (Pay Due)
+                    </label>
+                    <label>
+                        <input type="radio" name="policyAction" value="fresh">
+                        Start a Fresh Policy
+                    </label>
+                </div>
+                <button type="submit" class="action-button w-auto px-6 py-3">Proceed</button>
+            </form>
+            <div id="action-message" class="message-box hidden"></div>
+        </div>
+        <!-- END Policy Action Section -->
+
+        <p class="text-gray-700 mb-8 mt-12">
+            Contact us today to discuss which life insurance plan best suits your needs and budget. Our experts at Sharma Insurance Services are here to guide you through every step.
+        </p>
+
+        <div class="text-center">
+            <a href="index.html#contact" class="action-button">Get a Free Quote</a>
+            <a href="index.html#services" class="action-button ml-4">Back to Services</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const policyActionForm = document.getElementById('policy-action-form');
+            const actionMessage = document.getElementById('action-message');
+
+            if (policyActionForm) {
+                policyActionForm.addEventListener('submit', function(event) {
+                    event.preventDefault(); // Prevent default form submission
+
+                    const selectedAction = document.querySelector('input[name="policyAction"]:checked');
+
+                    actionMessage.classList.remove('hidden', 'success', 'error'); // Clear previous states
+
+                    if (selectedAction) {
+                        if (selectedAction.value === 'renew') {
+                            // Redirect to the renewal form page
+                            window.location.href = 'renew-policy.html';
+                        } else if (selectedAction.value === 'fresh') {
+                            // Redirect to the new policy form page
+                            window.location.href = 'new-policy-form.html'; // <--- NEW REDIRECTION
+                        }
+                    } else {
+                        actionMessage.textContent = 'Please select an option to proceed.';
+                        actionMessage.classList.add('error');
+                        console.log('No policy action selected.');
+                    }
+                    actionMessage.classList.remove('hidden'); // Show the message
+                });
+            }
+        });
+    </script>
+</body>
+</html>
